@@ -27,13 +27,13 @@
           # The workspace Cargo.lock pulls clipcat-base/client/proto from a git tag
           # (not crates.io), so Nix needs an explicit output hash for that source.
           # All three crates share the same git rev, hence the same hash.
-          clipcatGitHash = "sha256-t9uDwpV2bLMNp2mxa8HnSCnk+oSKrEPo2r136M0f/Ww=";
+          clipcatGitHash = "sha256-mezlujoJx95FZsupNcis+sRfKU3sXSc8MGZEIRxm/uQ=";
           cargoLock = {
             lockFile = ./Cargo.lock;
             outputHashes = {
-              "clipcat-base-0.27.0" = clipcatGitHash;
-              "clipcat-client-0.27.0" = clipcatGitHash;
-              "clipcat-proto-0.27.0" = clipcatGitHash;
+              "clipcat-base-0.27.1" = clipcatGitHash;
+              "clipcat-client-0.27.1" = clipcatGitHash;
+              "clipcat-proto-0.27.1" = clipcatGitHash;
             };
           };
           # Read each binary's version from its own crate manifest so release-please
