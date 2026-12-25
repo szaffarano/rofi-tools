@@ -387,11 +387,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "clipcat-base"
+version = "0.32.0"
+source = "git+https://github.com/xrelkd/clipcat?tag=v0.32.0#7ef7eabe4ba503ace51b86dfd81081f06e86b08f"
+dependencies = [
+ "bytes",
+ "directories",
+ "http",
+ "humansize",
+ "image",
+ "mime",
+ "regex",
+ "semver",
+ "serde",
+ "sha2",
+ "snafu",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "clipcat-client"
 version = "0.27.1"
 source = "git+https://github.com/xrelkd/clipcat?tag=v0.27.1#2b73a45f05d2c8ab3d51293d7f44f3ea8e77e1d9"
 dependencies = [
- "clipcat-base",
+ "clipcat-base 0.27.1",
  "clipcat-proto",
  "futures",
  "http",
@@ -411,7 +431,7 @@ name = "clipcat-proto"
 version = "0.27.1"
 source = "git+https://github.com/xrelkd/clipcat?tag=v0.27.1#2b73a45f05d2c8ab3d51293d7f44f3ea8e77e1d9"
 dependencies = [
- "clipcat-base",
+ "clipcat-base 0.27.1",
  "mime",
  "prost",
  "prost-build",
@@ -1762,7 +1782,7 @@ dependencies = [
  "anyhow",
  "clap",
  "clap-verbosity-flag",
- "clipcat-base",
+ "clipcat-base 0.32.0",
  "clipcat-client",
  "directories-next",
  "http",
