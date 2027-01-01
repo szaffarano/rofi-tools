@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/szaffarano/rofi-tools/compare/rofi-clipcat-v0.6.0...rofi-clipcat-v0.6.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **rofi-clipcat:** require a compatible Clipcat daemon ([#129](https://github.com/szaffarano/rofi-tools/issues/129)) ([dec841d](https://github.com/szaffarano/rofi-tools/commit/dec841d2529bea0b79201f2f196d12215f973087))
+
 ## [0.6.0](https://github.com/szaffarano/rofi-tools/compare/rofi-clipcat-v0.5.2...rofi-clipcat-v0.6.0) (2026-11-23)
 
 
