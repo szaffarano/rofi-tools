@@ -1,6 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    clipcat-nixpkgs.url = "github:NixOS/nixpkgs/11059ad89cac3bcc4be50a035eeceb52e0545eec";
     flake-utils.url = "github:numtide/flake-utils";
 
     treefmt-nix = {
@@ -17,6 +18,7 @@
   outputs = {
     self,
     nixpkgs,
+    clipcat-nixpkgs,
     flake-utils,
     treefmt-nix,
     pre-commit-hooks,
@@ -27,13 +29,30 @@
           # The workspace Cargo.lock pulls clipcat-base/client/proto from a git tag
           # (not crates.io), so Nix needs an explicit output hash for that source.
           # All three crates share the same git rev, hence the same hash.
-          clipcatGitHash = "sha256-mezlujoJx95FZsupNcis+sRfKU3sXSc8MGZEIRxm/uQ=";
+          clipcatGitHash = "sha256-xeaMe6bagdCazFAqkEPiYiwNXgIevawJiEccsu6e0js=";
+          lock = builtins.fromTOML (builtins.readFile ./Cargo.lock);
+          clipcatVersion =
+            (lib.findSingle
+              (pkg: pkg.name == "clipcat-client")
+              (throw "Cargo.lock is missing clipcat-client")
+              (throw "Cargo.lock contains multiple versions of clipcat-client")
+              lock.package).version;
+          clipcatDaemon =
+            if lib.getVersion clipcat == clipcatVersion
+            then clipcat
+            else let
+              pinnedDaemon = clipcat-nixpkgs.legacyPackages.${system}.clipcat;
+              pinnedVersion = lib.getVersion pinnedDaemon;
+            in
+              if pinnedVersion == clipcatVersion
+              then pinnedDaemon
+              else throw "rofi-clipcat requires Clipcat ${clipcatVersion}, but nixpkgs provides ${lib.getVersion clipcat} and clipcat-nixpkgs provides ${pinnedVersion}";
           cargoLock = {
             lockFile = ./Cargo.lock;
             outputHashes = {
-              "clipcat-base-0.27.1" = clipcatGitHash;
-              "clipcat-client-0.27.1" = clipcatGitHash;
-              "clipcat-proto-0.27.1" = clipcatGitHash;
+              "clipcat-base-${clipcatVersion}" = clipcatGitHash;
+              "clipcat-client-${clipcatVersion}" = clipcatGitHash;
+              "clipcat-proto-${clipcatVersion}" = clipcatGitHash;
             };
           };
           # Read each binary's version from its own crate manifest so release-please
@@ -72,6 +91,9 @@
 
               cargoBuildFlags = ["-p" "rofi-clipcat"];
               cargoTestFlags = ["-p" "rofi-clipcat"];
+
+              propagatedUserEnvPkgs = [clipcatDaemon];
+              passthru.clipcat = clipcatDaemon;
 
               meta = with lib; {
                 description = "Clipboard history tool for Rofi using clipcat";
