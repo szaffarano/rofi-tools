@@ -368,8 +368,8 @@ checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
 
 [[package]]
 name = "clipcat-base"
-version = "0.27.1"
-source = "git+https://github.com/xrelkd/clipcat?tag=v0.27.1#2b73a45f05d2c8ab3d51293d7f44f3ea8e77e1d9"
+version = "0.28.0"
+source = "git+https://github.com/xrelkd/clipcat?tag=v0.28.0#87c6b11396b1d957a718ae80ba6ce6e29db0da8f"
 dependencies = [
  "bytes",
  "directories",
@@ -388,8 +388,8 @@ dependencies = [
 
 [[package]]
 name = "clipcat-client"
-version = "0.27.1"
-source = "git+https://github.com/xrelkd/clipcat?tag=v0.27.1#2b73a45f05d2c8ab3d51293d7f44f3ea8e77e1d9"
+version = "0.28.0"
+source = "git+https://github.com/xrelkd/clipcat?tag=v0.28.0#87c6b11396b1d957a718ae80ba6ce6e29db0da8f"
 dependencies = [
  "clipcat-base",
  "clipcat-proto",
@@ -408,8 +408,8 @@ dependencies = [
 
 [[package]]
 name = "clipcat-proto"
-version = "0.27.1"
-source = "git+https://github.com/xrelkd/clipcat?tag=v0.27.1#2b73a45f05d2c8ab3d51293d7f44f3ea8e77e1d9"
+version = "0.28.0"
+source = "git+https://github.com/xrelkd/clipcat?tag=v0.28.0#87c6b11396b1d957a718ae80ba6ce6e29db0da8f"
 dependencies = [
  "clipcat-base",
  "mime",
@@ -1769,6 +1769,7 @@ dependencies = [
  "log",
  "mime",
  "roto-core",
+ "semver",
  "serde",
  "simple_logger",
  "time",

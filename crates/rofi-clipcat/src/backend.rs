@@ -1,6 +1,6 @@
-use anyhow::Result;
+use anyhow::{ensure, Context, Result};
 use clipcat_base::ClipEntryMetadata;
-use clipcat_client::Manager;
+use clipcat_client::{Clips, System};
 use roto_core::backend::{ClipEntry, ClipboardBackend};
 
 /// Maximum gRPC message size (128 MiB) to handle large clipboard images
@@ -43,7 +43,7 @@ impl ClipcatBackend {
     ///
     /// # Errors
     ///
-    /// Returns an error if the connection to the clipcat daemon fails.
+    /// Returns an error if the daemon cannot be reached or uses an incompatible protocol.
     pub fn new(endpoint: http::Uri, token: Option<String>) -> Result<Self> {
         let rt = tokio::runtime::Builder::new_current_thread()
             .enable_all()
@@ -57,6 +57,26 @@ impl ClipcatBackend {
                 .build()
                 .await
         })?;
+
+        let expected = semver::Version::parse(clipcat_base::PROJECT_VERSION)
+            .context("Invalid version in the bundled Clipcat client library")?;
+        let supported = format!("{}.{}.x", expected.major, expected.minor);
+        let version = rt
+            .block_on(async {
+                tokio::time::timeout(std::time::Duration::from_secs(5), client.get_version()).await
+            })
+            .with_context(|| {
+                format!("Timed out checking the Clipcat daemon version (requires {supported})")
+            })?
+            .map_err(|error| {
+                anyhow::anyhow!(
+                    "Failed to check the Clipcat daemon version (requires {supported}): {error:?}"
+                )
+            })?;
+        ensure!(
+            (version.major, version.minor) == (expected.major, expected.minor),
+            "Incompatible Clipcat daemon version {version}. Start Clipcat {supported} or point rofi-clipcat at a compatible daemon."
+        );
 
         Ok(Self { rt, client })
     }
